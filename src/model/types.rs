@@ -320,7 +320,7 @@ pub struct Variable<'a> {
 /// ([`overrides`](Self::overrides)); the unused lists are empty.
 #[derive(serde::Serialize, serde::Deserialize)]
 pub struct TemplateControl<'a> {
-    pub template: PathId,
+    pub template: ObjectRef,
     pub inputs: Vec<VarOverride>,
     pub outputs: Vec<VarOverride>,
     pub overrides: Vec<VarOverride>,
@@ -471,7 +471,10 @@ mod tests {
                             name: "template".into(),
                             type_name: "FsmTemplateControl".into(),
                             value: ParamValue::Template(TemplateControl {
-                                template: 77,
+                                template: object(RefTarget::Loose {
+                                    name: Some("bench_control".to_string()),
+                                    id: 77,
+                                }),
                                 inputs: vec![VarOverride {
                                     variable: "In".to_string(),
                                     value: VarValue::Int(3),

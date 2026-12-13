@@ -149,12 +149,17 @@ impl<'a, R: EnvResolver, P: TypeTreeProvider> Context<'a, R, P> {
 
     fn template_control<'b>(&mut self, t: &'b FsmTemplateControl) -> TemplateControl<'b> {
         // the template pointer is stored under one of two field names across encodings
-        let template = t
+        let pptr = t
             .target
             .as_ref()
-            .map(|p| p.m_PathID)
-            .or_else(|| t.fsmTemplate.as_ref().map(|p| p.m_PathID))
+            .map(|p| PPtr::new(p.m_FileID, p.m_PathID))
+            .or_else(|| {
+                t.fsmTemplate
+                    .as_ref()
+                    .map(|p| PPtr::new(p.m_FileID, p.m_PathID))
+            })
             .unwrap_or_default();
+        let template = self.resolve(pptr);
         TemplateControl {
             template,
             inputs: self.var_overrides(&t.inputVariables),

@@ -308,7 +308,7 @@ fn fmt_template(t: &TemplateControl) -> String {
             })
             .collect()
     };
-    let mut parts = vec![format!("template={}", t.template)];
+    let mut parts = vec![format!("template={}", fmt_object_ref(&t.template))];
     for (label, vars) in [
         ("in", vmap(&t.inputs, "<-")),
         ("out", vmap(&t.outputs, "->")),

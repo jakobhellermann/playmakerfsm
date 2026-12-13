@@ -67,7 +67,7 @@ impl ComponentFsm {
         // index *that* file's external table. Resolving them against the
         // component's file lands cross-bundle references in the wrong bundle.
         let template_file = file.deref(self.component.fsmTemplate)?;
-        let mut model = decode_fsm(&template.fsm, &mut Context::new(&template_file.file));
+        let mut model = decode_template(&template_file.file, template);
         model.name = self.component.fsm.name.as_str().into();
         model.template_name = Some(template.m_Name.as_str().into());
         // The component's variable values reach the template FSM, and its object
@@ -79,4 +79,15 @@ impl ComponentFsm {
         );
         Ok(model)
     }
+}
+
+/// Decode the FSM an `FsmTemplate` asset defines, named after the template. `file` must be the
+/// serialized file the template was read from.
+pub fn decode_template<'a, R: EnvResolver, P: TypeTreeProvider>(
+    file: &SerializedFileHandle<'_, R, P>,
+    template: &'a FsmTemplate,
+) -> FsmModel<'a> {
+    let mut model = decode_fsm(&template.fsm, &mut Context::new(file));
+    model.name = template.m_Name.as_str().into();
+    model
 }

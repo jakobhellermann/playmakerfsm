@@ -342,7 +342,7 @@ fn curve(curve: &Curve) -> String {
 }
 
 fn template_control(control: &TemplateControl<'_>) -> String {
-    let mut parts = vec![format!("template={}", control.template)];
+    let mut parts = vec![format!("template={}", object_ref(&control.template))];
     for (label, arrow, bindings) in [
         ("in", "<-", &control.inputs),
         ("out", "->", &control.outputs),
