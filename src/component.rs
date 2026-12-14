@@ -17,6 +17,9 @@ use crate::raw::{FsmTemplate, PlayMakerFSM};
 /// `MonoScript::full_name()` of the component this module reads.
 pub const SCRIPT_NAME: &str = "PlayMakerFSM";
 
+/// `MonoScript::full_name()` of the asset [`decode_template`] reads.
+pub const TEMPLATE_SCRIPT_NAME: &str = "FsmTemplate";
+
 /// A `PlayMakerFSM` component together with the template it runs, if any.
 pub struct ComponentFsm {
     component: PlayMakerFSM,
